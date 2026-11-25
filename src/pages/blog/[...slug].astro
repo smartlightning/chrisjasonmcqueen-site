@@ -24,10 +24,19 @@ const all: Post[] = (await getCollection('blog', ({ data }) => !data.draft)).sor
 const others = all.filter((p: Post) => p.slug !== post.slug).slice(0, 3);
 ---
 
-<Base title={`${post.data.title} — Chris Jason McQueen`} description={post.data.description} image={post.data.image}>
+<Base title={`${post.data.title} — Chris Jason McQueen`} description={post.data.description} image={post.data.image} type="article" schema={[{
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.pubDate.toISOString(),
+  dateModified: (post.data.updatedDate || post.data.pubDate).toISOString(),
+  author: { '@id': 'https://chrisjasonmcqueen.com/#person' },
+  mainEntityOfPage: new URL(`/blog/${post.slug}/`, Astro.site).toString(),
+  image: new URL(post.data.image || '/og.jpg', Astro.site).toString(),
+}]}>
   <Nav />
 
-  <main class="bg-paper pt-24">
+  <main id="main" class="bg-paper pt-24">
     <article class="max-w-3xl mx-auto px-6 py-16">
       <a href="/blog" class="text-sm text-muted hover:text-ink reveal">‹ Back to journal</a>
 

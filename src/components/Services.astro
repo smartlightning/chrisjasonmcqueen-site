@@ -1,0 +1,33 @@
+---
+const services = [
+  {
+    number: '01', title: 'Personal coaching', href: '/coaching', label: 'Find your next step',
+    copy: 'A little space to pause, untangle what’s on your mind, and take a step that feels right. Rooted in Christian faith and my experience coaching teams as a Scrum Master.',
+  },
+  {
+    number: '02', title: 'Website redesigns', href: '/websites', label: 'Let’s talk about your website',
+    copy: 'Your website should feel like you. I help people turn a site they’ve outgrown into something clear, welcoming, and easy to use. A fresh start, without the fuss.',
+  },
+  {
+    number: '03', title: 'Photography', href: '/weddings', label: 'See my photography',
+    copy: 'The big days and the little moments in between. Weddings, people, and projects — photographed with care, so you can be there and enjoy it.',
+  },
+];
+---
+
+<section id="work-with-me" class="section-space bg-white">
+  <div class="max-w-6xl mx-auto px-6">
+    <p class="eyebrow text-muted reveal">How I can help</p>
+    <h2 class="h-display mt-5 text-4xl md:text-6xl reveal">Let’s make room<br/>for what’s next.</h2>
+    <div class="mt-10 grid md:grid-cols-3 gap-5">
+      {services.map((service) => (
+        <a href={service.href} class="service-card group reveal">
+          <span class="eyebrow text-muted">{service.number}</span>
+          <h3 class="mt-8 font-display text-2xl font-semibold">{service.title}</h3>
+          <p class="mt-4 text-ink/80 leading-relaxed">{service.copy}</p>
+          <span class="mt-auto pt-8 text-sm font-medium flex items-center justify-between gap-3">{service.label}<span class="button-arrow" aria-hidden="true">↗</span></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

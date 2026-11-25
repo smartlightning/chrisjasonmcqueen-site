@@ -1,10 +1,4 @@
-// Centralized external links. Update these once your real URLs are ready.
-//
-// Each value is a DEMO URL right now — clickable but not functional.
-// Replace each with your real URL when:
-//   • Stripe Payment Links: created in https://dashboard.stripe.com/payment-links
-//   • Cal.com events:       created in https://cal.com
-//   • Buttondown:           created in https://buttondown.email
+// Centralized external links. Keep booking CTAs pointed at the same Cal.eu event.
 
 export const links = {
   // ─── YouTube ────────────────────────────────────────────────
@@ -15,9 +9,9 @@ export const links = {
   },
 
   // ─── Cal.com booking links ──────────────────────────────────
-  // Demo handle is `chrisjasonmcqueen` — change if yours differs.
   cal: {
-    intro: 'https://cal.eu/chris-jason-mcqueen/free-intro-call',         // free 15-min intro call
+    // Free 30-minute coaching offer. Set the event duration to 30 minutes in Cal.eu too.
+    intro: 'https://cal.eu/chris-jason-mcqueen/free-intro-call',
     mentorship: 'https://cal.eu/chris-jason-mcqueen/faith-mentoring', // paid 60-min ($120 via Stripe)
   },
 

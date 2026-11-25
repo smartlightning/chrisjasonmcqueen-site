@@ -1,30 +1,20 @@
 ---
-// Pinned Apple-style story section. Add /public/images/story.jpg to replace the blank.
+import { Image } from 'astro:assets';
+import portrait from '../../public/images/about.jpg';
 ---
 
-<section id="story" class="pin-section bg-paper">
-  <div class="pin-inner">
-    <!-- Background with subtle parallax -->
-    <div
-      class="absolute inset-0 will-parallax bg-cover bg-center"
-      style="background-image: url('/images/story.jpg');"
-      data-parallax="0.12"
-      data-parallax-scale="1.08"
-    >
-      <!-- Strong paper wash so headings + body copy stay readable on top of the photo -->
-      <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(251,251,253,0.55) 0%, rgba(251,251,253,0.85) 55%, rgba(251,251,253,0.95) 100%);"></div>
+<section id="story" class="section-space bg-paper">
+  <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 md:gap-20 items-center">
+    <div class="reveal">
+      <p class="eyebrow text-muted">Faith first. Real life included.</p>
+      <h2 class="h-display mt-5 text-4xl md:text-6xl">I’m figuring<br/>things out too.</h2>
+      <div class="mt-6 space-y-4 text-lg text-ink/80 leading-relaxed">
+        <p>I love helping people find their feet. At work, that means coaching teams as a Scrum Master. Here, it means making room for you.</p>
+        <p>The work stuff. The next step you keep putting off. The feeling that life could be a little more joyful than it is right now.</p>
+        <p>My faith in Jesus is at the heart of it. God keeps providing, and I’m still learning to slow down enough to notice. Some days that looks like a good conversation. Some days, just getting outside.</p>
+      </div>
+      <a href="/about" class="text-link mt-7 inline-flex">A bit more about me <span aria-hidden="true">→</span></a>
     </div>
-
-    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
-      <p class="text-xs uppercase tracking-[0.25em] text-ink/60 mb-6 reveal">A bit about me</p>
-      <h2 class="h-display text-ink text-5xl md:text-7xl reveal">
-        Faith first.<br/>
-        <span class="text-ink/55">Frames second.</span>
-      </h2>
-      <p class="mt-8 text-lg md:text-2xl text-ink/85 max-w-2xl mx-auto leading-snug reveal">
-        I'm a part-time wedding & project photographer, and a full-time storyteller for the Kingdom.
-        On YouTube I share honest conversations about following Jesus in a noisy world.
-      </p>
-    </div>
+    <Image src={portrait} alt="Chris Jason McQueen" widths={[400, 640, 900]} sizes="(min-width: 768px) 45vw, 100vw" loading="lazy" class="w-full aspect-[4/5] max-h-[36rem] object-cover rounded-3xl reveal" />
   </div>
 </section>

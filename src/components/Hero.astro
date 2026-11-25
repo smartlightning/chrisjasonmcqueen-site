@@ -1,49 +1,34 @@
 ---
-// Apple-style hero. Renders a styled blank when /images/hero.jpg doesn't exist.
-// To use a real photo: drop hero.jpg into /public/images/ and uncomment the bg-image line.
+import { Image } from 'astro:assets';
+import hero from '../../public/images/hero.jpg';
+import BookingLink from './BookingLink.astro';
 ---
 
-<section class="relative h-[110vh] overflow-hidden bg-black text-white parallax-stage">
-  <!-- Background with parallax -->
-  <div
-    class="absolute inset-0 will-parallax bg-cover bg-center"
-    style="background-image: url('/images/hero.jpg');"
-    data-parallax="0.25"
-    data-parallax-scale="1.15"
-  >
-    <!-- Vignette overlay -->
-    <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.45) 60%, rgba(0,0,0,0.85) 100%);"></div>
-  </div>
-
-  <!-- Foreground content -->
-  <div class="relative z-10 h-full flex flex-col items-center justify-center text-center px-6">
-    <p class="text-xs uppercase tracking-[0.25em] text-white/70 mb-6 reveal">Photographer · Creator · Believer</p>
-    <h1 class="h-display text-white text-[14vw] md:text-[8.5vw] leading-[0.95] reveal">
-      Chris Jason<br/>McQueen
+<section class="relative overflow-hidden bg-ink text-white">
+  <Image
+    src={hero}
+    alt=""
+    widths={[640, 960, 1440, 1920]}
+    sizes="100vw"
+    loading="eager"
+    fetchpriority="high"
+    class="absolute inset-0 h-full w-full object-cover object-center"
+  />
+  <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/75 to-black/50" aria-hidden="true"></div>
+  <div class="relative max-w-6xl mx-auto px-6 pt-36 pb-20 md:pt-44 md:pb-28">
+    <p class="eyebrow text-white/80">Chris Jason McQueen · Christian personal coaching</p>
+    <h1 class="h-display mt-6 max-w-4xl text-[clamp(2.75rem,7vw,6rem)]">
+      It’s time.<br/>For a little more<br class="hidden sm:block"/> joy in the everyday.
     </h1>
-    <p class="mt-8 max-w-xl text-lg md:text-xl text-white/85 reveal">
-      Telling stories of love, light, and faith — one frame, one film, one soul at a time.
+    <p class="mt-7 max-w-xl text-lg md:text-xl text-white/90 leading-relaxed">
+      Maybe you’re ready for a change. Maybe you just need a bit of space to think.
+      I’m Chris — a Christian, a full-time Scrum Master, and someone who believes
+      an honest conversation can be a good place to start.
     </p>
-    <div class="mt-10 flex flex-wrap gap-4 justify-center reveal">
-      <a
-        href="https://youtube.com/@chrisjasonmcqueen"
-        target="_blank"
-        rel="noopener"
-        class="px-6 py-3 rounded-full bg-white text-ink text-sm font-medium hover:bg-white/90 transition"
-      >
-        Watch on YouTube
-      </a>
-      <a
-        href="#shop"
-        class="px-6 py-3 rounded-full border border-white/40 text-white text-sm font-medium hover:bg-white/10 transition"
-      >
-        Explore the Shop
-      </a>
+    <div class="mt-9 flex flex-wrap items-center gap-5">
+      <BookingLink light />
+      <a class="text-link text-white" href="/coaching">What coaching with me looks like <span aria-hidden="true">→</span></a>
     </div>
-  </div>
-
-  <!-- Scroll cue -->
-  <div class="absolute bottom-8 inset-x-0 flex justify-center text-white/60 text-xs tracking-widest reveal">
-    SCROLL ↓
+    <p class="mt-5 text-sm text-white/80">30 minutes. Online. Free. Come as you are.</p>
   </div>
 </section>

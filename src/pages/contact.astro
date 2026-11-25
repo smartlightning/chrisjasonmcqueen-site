@@ -2,12 +2,13 @@
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import BookingLink from '../components/BookingLink.astro';
 ---
 
-<Base title="Contact — Chris Jason McQueen" description="Get in touch about a wedding, project, or anything else.">
+<Base title="Contact & Free Coaching Session — Chris Jason McQueen" description="Book a free 30-minute personal coaching session, or get in touch with Chris about website redesigns, wedding photography, and brand shoots.">
   <Nav />
 
-  <main class="bg-paper pt-24">
+  <main id="main" class="bg-paper pt-24">
     <section class="relative overflow-hidden">
       <div
         class="absolute -top-40 left-1/2 -translate-x-1/2 w-[120vw] h-[60vw] rounded-full bg-gradient-to-b from-amber-100 via-rose-100 to-transparent opacity-70 blur-3xl will-parallax"
@@ -19,14 +20,16 @@ import Footer from '../components/Footer.astro';
         <p class="text-xs uppercase tracking-[0.25em] text-muted mb-6 reveal">Contact</p>
         <h1 class="h-display text-ink text-5xl md:text-7xl reveal">Say hello.</h1>
         <p class="mt-6 text-lg text-ink/70 max-w-xl mx-auto reveal">
-          Wedding, project, mentorship, or just want to say a verse hit you — write below.
-          I read every message and reply within a couple of days.
+          Thinking about coaching? Got a website that needs a fresh start? Planning a wedding?
+          Tell me a little about it. It doesn’t need to be perfectly worded.
         </p>
+        <div class="mt-8"><BookingLink /></div>
+        <p class="mt-4 text-sm text-muted">Or write below. I read every message.</p>
       </div>
     </section>
 
     <section class="max-w-2xl mx-auto px-6 pb-24">
-      <form id="contactForm" class="space-y-6 reveal" novalidate>
+      <form id="contactForm" class="space-y-6 reveal">
         <div class="grid sm:grid-cols-2 gap-6">
           <div>
             <label for="name" class="block text-sm font-medium text-ink mb-2">Your name</label>
@@ -53,6 +56,8 @@ import Footer from '../components/Footer.astro';
               id="topic" name="topic"
               class="w-full appearance-none px-4 py-3 pr-12 rounded-xl bg-white border border-ink/15 text-ink focus:outline-none focus:ring-2 focus:ring-ink/30"
             >
+              <option>Personal coaching</option>
+              <option>Website redesign</option>
               <option>Wedding inquiry</option>
               <option>Project / brand shoot</option>
               <option>Mentorship</option>
@@ -68,7 +73,8 @@ import Footer from '../components/Footer.astro';
           <textarea
             id="message" name="message" rows="6" required
             class="w-full px-4 py-3 rounded-xl bg-white border border-ink/15 text-ink placeholder-ink/40 focus:outline-none focus:ring-2 focus:ring-ink/30 resize-y"
-            placeholder="Date, location, and a sentence about you both — or whatever's on your mind."
+            maxlength="5000"
+            placeholder="What’s on your mind? For a website, share your current link. For a wedding, the date and location are a good start."
           ></textarea>
         </div>
 

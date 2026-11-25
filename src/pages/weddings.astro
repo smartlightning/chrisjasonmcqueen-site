@@ -4,12 +4,12 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 
 const photos = [
-  { src: '/images/work-1.jpg', alt: 'Wedding ceremony', span: 'md:row-span-2' },
-  { src: '/images/work-2.jpg', alt: 'Bride and groom portrait', span: '' },
-  { src: '/images/work-3.jpg', alt: 'Bridal party', span: '' },
-  { src: '/images/work-4.jpg', alt: 'Detail shot', span: 'md:row-span-2' },
-  { src: '/images/work-5.jpg', alt: 'Candid moment', span: '' },
-  { src: '/images/work-6.jpg', alt: 'Reception', span: '' },
+  { src: '/images/work-1.jpg', alt: 'Friends sharing a toast during wedding preparations', span: 'md:row-span-2' },
+  { src: '/images/work-2.jpg', alt: 'Croissants, raspberries, and glasses laid out for breakfast', span: '' },
+  { src: '/images/work-3.jpg', alt: 'A joyful embrace, photographed in black and white', span: '' },
+  { src: '/images/work-4.jpg', alt: 'The groom smiling from the driver’s seat', span: 'md:row-span-2' },
+  { src: '/images/work-5.jpg', alt: 'Black-and-white portrait of the groom beside a car', span: '' },
+  { src: '/images/work-6.jpg', alt: 'The groom reading a letter before the ceremony', span: '' },
   { src: '/images/work-7.jpg', alt: 'First dance', span: '' },
 ];
 
@@ -43,14 +43,14 @@ const packages = [
 ---
 
 <Base
-  title="Weddings & Projects — Chris Jason McQueen"
+  title="Wedding & Brand Photography — Chris Jason McQueen"
   description="Wedding and project photography. Honest, intentional, story-driven imagery."
 >
   <Nav />
 
-  <main class="bg-paper pt-24">
+  <main id="main" class="bg-paper pt-24">
     <!-- Hero -->
-    <section class="relative h-[80vh] overflow-hidden bg-black text-white">
+    <section class="relative min-h-[32rem] overflow-hidden bg-black text-white">
       <div
         class="absolute inset-0 will-parallax bg-cover bg-center"
         style="background-image: url('/images/weddings-hero.jpg');"
@@ -59,11 +59,12 @@ const packages = [
       >
         <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.7) 100%);"></div>
       </div>
-      <div class="relative h-full flex flex-col items-center justify-center text-center px-6">
+      <div class="relative flex flex-col items-center justify-center text-center px-6 py-28">
         <p class="text-xs uppercase tracking-[0.25em] text-white/70 mb-6 reveal">Weddings & Projects</p>
         <h1 class="h-display text-5xl md:text-7xl max-w-3xl reveal">Your day, told honestly.</h1>
         <p class="mt-6 max-w-xl text-lg text-white/85 reveal">
-          I shoot a small number of weddings each year. Not posed. Not staged. Just the day, as it happens.
+          The people you love, all in one place. The little moments you didn’t even notice.
+          I’ll be there with my camera, so you can be there for your day.
         </p>
       </div>
     </section>
@@ -95,8 +96,8 @@ const packages = [
           <span class="text-white/60">Posed only when it matters.</span>
         </h2>
         <p class="mt-8 text-lg text-white/80 reveal">
-          You won't catch me orchestrating fake "candids" for an hour. I'll get the family shots done quickly,
-          then disappear into the day so you can actually live it.
+          We’ll make time for the family photos, of course. But the bits I love most?
+          The laughter in between. Someone wiping away a tear. You, just enjoying being together.
         </p>
       </div>
     </section>
@@ -150,7 +151,7 @@ const packages = [
         </p>
         <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center items-center reveal">
           <a
-            href="/contact?topic=wedding"
+            href="/contact?topic=wedding#contactForm"
             class="inline-flex items-center justify-center gap-1 px-6 py-3 rounded-full bg-ink text-white text-sm font-medium hover:bg-ink/85 transition"
           >
             Use the contact form <span aria-hidden="true">›</span>

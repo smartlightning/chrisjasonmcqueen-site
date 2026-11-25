@@ -1,37 +1,39 @@
 ---
-// 6-photo grid using /public/images/work-1..6.jpg
+import { Image } from 'astro:assets';
+import work1 from '../../public/images/work-1.jpg';
+import work2 from '../../public/images/work-2.jpg';
+import work3 from '../../public/images/work-3.jpg';
+import work4 from '../../public/images/work-4.jpg';
+import work5 from '../../public/images/work-5.jpg';
+import work6 from '../../public/images/work-6.jpg';
 const tiles = [
-  { src: '/images/work-1.jpg', span: 'md:row-span-2' },
-  { src: '/images/work-2.jpg', span: '' },
-  { src: '/images/work-3.jpg', span: '' },
-  { src: '/images/work-4.jpg', span: 'md:row-span-2' },
-  { src: '/images/work-5.jpg', span: '' },
-  { src: '/images/work-6.jpg', span: '' },
+  { src: work1, alt: 'Friends sharing a toast during wedding preparations', span: 'md:row-span-2' },
+  { src: work2, alt: 'Croissants, raspberries, and glasses laid out for breakfast', span: '' },
+  { src: work3, alt: 'A joyful embrace, photographed in black and white', span: '' },
+  { src: work4, alt: 'The groom smiling from the driver’s seat', span: 'md:row-span-2' },
+  { src: work5, alt: 'Black-and-white portrait of the groom beside a car', span: '' },
+  { src: work6, alt: 'The groom reading a letter before the ceremony', span: '' },
 ];
 ---
 
-<section id="photography" class="bg-paper py-32 md:py-48">
+<section id="photography" class="bg-paper section-space">
   <div class="max-w-6xl mx-auto px-6">
-    <div class="text-center mb-20">
+    <div class="text-center mb-10">
       <p class="text-xs uppercase tracking-[0.25em] text-muted mb-6 reveal">Selected Work</p>
       <h2 class="h-display text-5xl md:text-7xl text-ink reveal">
         Weddings.<br/>
         <span class="text-muted">Projects. People.</span>
       </h2>
       <p class="mt-6 text-lg text-ink/70 max-w-xl mx-auto reveal">
-        Documenting the small, sacred moments that make a story unforgettable.
+        I still love picking up my camera. There’s something about noticing the little
+        moments — and giving someone a photo they’ll want to keep.
       </p>
     </div>
 
-    <div class="grid grid-cols-2 md:grid-cols-3 auto-rows-[28vh] md:auto-rows-[32vh] gap-3 md:gap-4">
-      {tiles.map((t, i) => (
+    <div class="grid grid-cols-2 md:grid-cols-3 auto-rows-[12rem] md:auto-rows-[16rem] gap-3 md:gap-4">
+      {tiles.map((t) => (
         <figure class={`relative overflow-hidden rounded-xl bg-ink/5 reveal ${t.span}`}>
-          <div
-            class="absolute inset-0 will-parallax bg-cover bg-center"
-            style={{ backgroundImage: `url('${t.src}')` }}
-            data-parallax={(0.05 + (i % 3) * 0.04).toFixed(2)}
-            data-parallax-scale="1.18"
-          ></div>
+          <Image src={t.src} alt={t.alt} widths={[320, 480, 800]} sizes="(min-width: 768px) 33vw, 50vw" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
         </figure>
       ))}
     </div>

@@ -1,43 +1,54 @@
 ---
-import { links } from '../data/links';
+import BookingLink from './BookingLink.astro';
 
 const navLinks = [
+  { href: '/coaching', label: 'Coaching' },
+  { href: '/websites', label: 'Websites' },
+  { href: '/weddings', label: 'Photography' },
   { href: '/about', label: 'About' },
-  { href: '/watch', label: 'Watch' },
-  { href: '/weddings', label: 'Weddings' },
-  { href: '/shop', label: 'Shop' },
   { href: '/blog', label: 'Journal' },
-  { href: '/contact', label: 'Contact' },
 ];
 const path = Astro.url.pathname;
+const active = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
 
-<header class="fixed top-0 inset-x-0 z-50 glass border-b border-black/5">
-  <nav class="max-w-6xl mx-auto px-6 h-12 flex items-center justify-between text-[13px]">
-    <a href="/" class="font-display font-medium tracking-tight text-ink">Chris Jason McQueen</a>
-    <ul class="hidden md:flex items-center gap-8 text-ink/80">
-      {navLinks.map((l) => {
-        const active = path === l.href || (l.href !== '/' && path.startsWith(l.href));
-        return (
-          <li>
-            <a
-              href={l.href}
-              class={`hover:text-ink transition-colors ${active ? 'text-ink font-medium' : ''}`}
-            >
-              {l.label}
-            </a>
-          </li>
-        );
-      })}
+<header class="fixed top-0 inset-x-0 z-50 glass border-b border-black/10">
+  <nav aria-label="Main navigation" class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4 text-sm">
+    <a href="/" class="font-display font-semibold tracking-tight text-ink py-3">Chris Jason McQueen</a>
+    <ul class="hidden lg:flex items-center gap-5 text-ink/80">
+      {navLinks.map((link) => (
+        <li><a href={link.href} aria-current={active(link.href) ? 'page' : undefined} class:list={['nav-link', active(link.href) && 'font-semibold text-ink']}>{link.label}</a></li>
+      ))}
     </ul>
-    <a
-      href={links.cal.intro}
-      target="_blank"
-      rel="noopener"
-      class="hidden md:inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-ink text-white text-[12px] font-medium hover:bg-ink/85 transition"
-    >
-      Book a free call
-      <span aria-hidden="true">›</span>
-    </a>
+    <div class="hidden lg:block"><BookingLink compact /></div>
+    <details id="mobile-nav" class="lg:hidden">
+      <summary class="menu-toggle cursor-pointer list-none flex items-center gap-2 rounded-full border border-ink/20 px-4 py-3">
+        <span>Menu</span><span class="menu-icon" aria-hidden="true">+</span>
+      </summary>
+      <div class="mobile-menu absolute top-full inset-x-0 bg-paper border-b border-ink/15 shadow-lg px-6 py-6 max-h-[calc(100dvh-4rem)] overflow-y-auto">
+        <ul class="space-y-1 mb-5">
+          {navLinks.map((link) => (
+            <li><a href={link.href} aria-current={active(link.href) ? 'page' : undefined} class="block rounded-xl px-3 py-3 hover:bg-ink/5">{link.label}</a></li>
+          ))}
+          <li><a href="/contact" class="block rounded-xl px-3 py-3 hover:bg-ink/5">Contact</a></li>
+        </ul>
+        <BookingLink />
+      </div>
+    </details>
   </nav>
 </header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('#mobile-nav');
+  const toggle = menu?.querySelector('summary');
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu?.open) {
+      menu.open = false;
+      toggle?.focus();
+    }
+  });
+  document.addEventListener('click', (event) => {
+    if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+  });
+  menu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => { menu.open = false; }));
+</script>

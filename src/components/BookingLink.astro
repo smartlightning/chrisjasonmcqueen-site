@@ -1,0 +1,17 @@
+---
+import { links } from '../data/links';
+
+interface Props {
+  light?: boolean;
+  compact?: boolean;
+}
+const { light = false, compact = false } = Astro.props;
+---
+
+<a
+  href={links.cal.intro}
+  class:list={['button', light ? 'button-light' : 'button-dark', compact && 'button-compact']}
+>
+  <span>{compact ? 'Free 30-min coaching' : 'Book your free 30-minute session'}</span>
+  <span class="button-arrow" aria-hidden="true">↗</span>
+</a>

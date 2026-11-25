@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /downloads/
-Disallow: /shop/*/thanks
+Disallow: /admin/
 Sitemap: https://chrisjasonmcqueen.com/sitemap-index.xml

@@ -3,6 +3,7 @@ export default {
   content: ['./src/**/*.{astro,html,js,jsx,md,mdx,ts,tsx}'],
   theme: {
     extend: {
+      opacity: { 15: '0.15', 85: '0.85' },
       fontFamily: {
         display: [
           '"SF Pro Display"',
@@ -24,7 +25,7 @@ export default {
       colors: {
         ink: '#1d1d1f',
         paper: '#fbfbfd',
-        muted: '#86868b',
+        muted: '#636368',
       },
       letterSpacing: {
         tightest: '-0.035em',

@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+const schema = [{
+  '@type': 'Service',
+  '@id': 'https://chrisjasonmcqueen.com/websites/#service',
+  name: 'Website redesigns by Chris Jason McQueen',
+  serviceType: 'Website redesign',
+  url: 'https://chrisjasonmcqueen.com/websites/',
+  provider: { '@id': 'https://chrisjasonmcqueen.com/#person' },
+  description: 'Personal website redesigns for individuals and small businesses, with clear copy, responsive layouts, and search-friendly structure.',
+}];
+const stages = [
+  { title: 'Let’s talk about it.', copy: 'Tell me what you do, who you’re trying to help, and what isn’t working with your current site. A link and a few honest thoughts are plenty.' },
+  { title: 'Make a simple plan.', copy: 'We agree on the pages, the priorities, and a quote before the work starts. We’ll work out what to keep and what needs a fresh start.' },
+  { title: 'Build it together.', copy: 'I redesign the site, we look through it together, and we check the details on mobile and desktop before it goes live.' },
+];
+---
+
+<Base title="Website Redesigns — Chris Jason McQueen" description="A website that feels like you. Personal website redesigns for individuals and small businesses: clear copy, mobile-friendly layouts, and thoughtful design." schema={schema}>
+  <Nav />
+  <main id="main" class="pt-16">
+    <section class="section-space bg-[#f2ece3]">
+      <div class="max-w-6xl mx-auto px-6">
+        <p class="eyebrow text-muted">Website redesigns</p>
+        <h1 class="h-display mt-6 text-5xl md:text-7xl max-w-4xl">You’ve moved on.<br/>Has your website?</h1>
+        <p class="mt-7 max-w-2xl text-lg md:text-xl text-ink/80 leading-relaxed">Maybe it doesn’t really sound like you anymore. Maybe it’s a bit clunky on your phone. Or maybe you’ve been meaning to sort it out for ages. I get it. Let’s give it a fresh start.</p>
+        <a href="/contact?topic=website#contactForm" class="button button-dark mt-9">Tell me about your website <span class="button-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+    <section class="section-space max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 md:gap-20">
+      <div class="reveal">
+        <p class="eyebrow text-muted">Clear. Welcoming. Yours.</p>
+        <h2 class="h-display mt-5 text-4xl md:text-5xl">A website you’re<br/>happy to share.</h2>
+        <p class="mt-6 text-lg text-ink/80 leading-relaxed">I redesign websites for people and small businesses who care about what they do. We’ll make it easier for visitors to understand your work, get to know you, and take the next step.</p>
+      </div>
+      <ul class="space-y-5 text-lg text-ink/80 reveal">
+        <li><strong class="text-ink">Your words, clearer.</strong> Copy that sounds like a person and helps people find what they need.</li>
+        <li><strong class="text-ink">Comfortable on any screen.</strong> Thoughtful layouts for phones, tablets, and desktops.</li>
+        <li><strong class="text-ink">The practical bits.</strong> Clear navigation, contact links, and a straightforward path to book or enquire.</li>
+        <li><strong class="text-ink">Search-friendly foundations.</strong> Sensible headings, page descriptions, and fast-loading pages.</li>
+      </ul>
+    </section>
+    <section class="section-space bg-white">
+      <div class="max-w-6xl mx-auto px-6">
+        <h2 class="h-display text-4xl md:text-5xl reveal">Here’s how we’ll do it.</h2>
+        <ol class="mt-10 grid md:grid-cols-3 gap-8">
+          {stages.map((stage, index) => (
+            <li class="border-t border-ink/20 pt-6 reveal"><p class="eyebrow text-muted">0{index + 1}</p><h3 class="mt-4 text-2xl font-display font-semibold">{stage.title}</h3><p class="mt-3 text-ink/80 leading-relaxed">{stage.copy}</p></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+    <section class="section-space max-w-3xl mx-auto px-6 text-center">
+      <h2 class="h-display text-4xl md:text-5xl reveal">Let’s see what’s possible.</h2>
+      <p class="mt-6 text-lg text-ink/80 leading-relaxed reveal">Every site is a little different, so I quote for the work you actually need. Send your current website, what you’d like to change, and any timing you have in mind.</p>
+      <a href="/contact?topic=website#contactForm" class="button button-dark mt-8">Let’s talk websites <span class="button-arrow" aria-hidden="true">→</span></a>
+      <p class="mt-8 text-ink/80">Need photos for it too? <a href="/contact?topic=project#contactForm" class="text-link">Ask me about a brand shoot.</a></p>
+    </section>
+  </main>
+  <Footer />
+</Base>

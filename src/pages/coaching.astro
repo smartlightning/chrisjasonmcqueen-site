@@ -1,0 +1,116 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import BookingLink from '../components/BookingLink.astro';
+import Connect from '../components/Connect.astro';
+import { coachingQuestions } from '../data/coaching';
+import { links } from '../data/links';
+
+const schema = [
+  {
+    '@type': 'Service',
+    '@id': 'https://chrisjasonmcqueen.com/coaching/#service',
+    name: 'Christian personal coaching with Chris Jason McQueen',
+    serviceType: 'Online Christian personal coaching',
+    url: 'https://chrisjasonmcqueen.com/coaching/',
+    description: 'Personal coaching rooted in Christian faith and experience as a full-time Scrum Master. Explore priorities, work, habits, and your next step.',
+    provider: { '@id': 'https://chrisjasonmcqueen.com/#person' },
+    availableChannel: { '@type': 'ServiceChannel', serviceUrl: links.cal.intro },
+    offers: {
+      '@type': 'Offer', name: 'Free 30-minute online coaching session',
+      price: '0', priceCurrency: 'EUR', url: links.cal.intro,
+      description: 'An initial 30-minute coaching session, free with no obligation to book further sessions.',
+    },
+  },
+  {
+    '@type': 'FAQPage',
+    '@id': 'https://chrisjasonmcqueen.com/coaching/#questions',
+    mainEntity: coachingQuestions.map(({ question, answer }) => ({
+      '@type': 'Question', name: question,
+      acceptedAnswer: { '@type': 'Answer', text: answer },
+    })),
+  },
+];
+const steps = [
+  { title: 'Pause.', copy: 'What’s actually going on? We make a little space to listen, without rushing straight to a solution.' },
+  { title: 'Find the next step.', copy: 'We untangle what matters and choose something small enough to try in your real life. Your life, your decision.' },
+  { title: 'Try. Reflect. Grow.', copy: 'Progress doesn’t need to be a dramatic reinvention. Notice what helps, adjust what doesn’t, and keep going.' },
+];
+---
+
+<Base title="Christian Personal Coaching — Chris Jason McQueen" description="Christian personal coaching grounded in Scrum Master experience. Find clarity in work, faith, and everyday life. Book a free 30-minute online session." schema={schema}>
+  <Nav />
+  <main id="main" class="pt-16">
+    <section class="section-space bg-[#e9eee7]">
+      <div class="max-w-6xl mx-auto px-6">
+        <p class="eyebrow text-muted">Christian personal coaching · Online</p>
+        <h1 class="h-display mt-6 text-5xl md:text-7xl max-w-4xl">A little space.<br/>A fresh perspective.<br/>Your next step.</h1>
+        <p class="mt-7 max-w-2xl text-lg md:text-xl text-ink/80 leading-relaxed">It’s time for a change. You can feel it. But knowing where to start? Yeah, that can be the hard bit. We can work through that together.</p>
+        <div class="mt-9"><BookingLink /></div>
+        <p class="mt-4 text-sm text-muted">With Chris Jason McQueen. Free, online, and no pressure to continue.</p>
+      </div>
+    </section>
+
+    <section class="section-space max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 md:gap-20">
+      <div class="reveal">
+        <p class="eyebrow text-muted">Real life, not a perfect plan</p>
+        <h2 class="h-display mt-5 text-4xl md:text-5xl">Maybe this is<br/>where you are.</h2>
+        <p class="mt-6 text-lg text-ink/80 leading-relaxed">You’ve got plenty going on. Yet something feels a bit off. You want to live with more intention, enjoy the days you’ve been given, and stop putting the important things off.</p>
+      </div>
+      <ul class="space-y-4 text-lg text-ink/80 reveal">
+        <li class="border-b border-ink/15 pb-4">You’re thinking about a change at work, but the next step isn’t clear.</li>
+        <li class="border-b border-ink/15 pb-4">You keep starting habits and losing them when life gets busy.</li>
+        <li class="border-b border-ink/15 pb-4">You want your faith and your everyday choices to feel more connected.</li>
+        <li>You’d like someone to listen, ask good questions, and help you move forward.</li>
+      </ul>
+    </section>
+
+    <section class="section-space bg-white">
+      <div class="max-w-6xl mx-auto px-6">
+        <div class="max-w-3xl reveal">
+          <p class="eyebrow text-muted">What being a Scrum Master has taught me</p>
+          <h2 class="h-display mt-5 text-4xl md:text-5xl">People first.<br/>Then the plan.</h2>
+          <p class="mt-6 text-lg text-ink/80 leading-relaxed">I’m a full-time Scrum Master. I coach teams, help them talk through what’s getting in the way, and support them as they find a better way forward. It’s work I genuinely love.</p>
+          <p class="mt-4 text-lg text-ink/80 leading-relaxed">That experience shapes my personal coaching too. Good questions. Honest reflection. Small experiments. You don’t need a sprint board for your life — just a next step that makes sense to you.</p>
+        </div>
+        <ol class="grid md:grid-cols-3 gap-8 mt-12">
+          {steps.map((step, index) => (
+            <li class="border-t border-ink/20 pt-6 reveal">
+              <span class="eyebrow text-muted">0{index + 1}</span>
+              <h3 class="font-display font-semibold text-2xl mt-4">{step.title}</h3>
+              <p class="mt-3 text-ink/80 leading-relaxed">{step.copy}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section-space bg-ink text-white">
+      <div class="max-w-3xl mx-auto px-6 reveal">
+        <p class="eyebrow text-white/70">The heart of it</p>
+        <h2 class="h-display mt-5 text-4xl md:text-5xl">God is good.<br/>Even in the figuring-it-out.</h2>
+        <p class="mt-6 text-lg text-white/85 leading-relaxed">I believe there’s joy to be found in the life right in front of us. Following Jesus keeps bringing me back to that. Grace, gratitude, and the freedom to begin again.</p>
+        <p class="mt-4 text-lg text-white/85 leading-relaxed">That’s the spirit I bring to coaching. You can arrive with the questions and the unfinished bits. We’ll start there.</p>
+        <a href="/about" class="text-link inline-flex text-white mt-7">Get to know me <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section id="questions" class="section-space max-w-3xl mx-auto px-6">
+      <p class="eyebrow text-muted reveal">A few things you might be wondering</p>
+      <h2 class="h-display text-4xl md:text-5xl mt-5 reveal">Before we talk.</h2>
+      <div class="mt-9 divide-y divide-ink/15 border-y border-ink/15">
+        {coachingQuestions.map(({ question, answer }) => (
+          <details class="faq-item group py-5">
+            <summary class="flex items-center justify-between gap-6 cursor-pointer font-medium text-lg list-none">
+              {question}<span class="faq-icon shrink-0 text-2xl" aria-hidden="true">+</span>
+            </summary>
+            <p class="mt-4 text-ink/80 leading-relaxed">{answer}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+    <Connect />
+  </main>
+  <Footer />
+</Base>

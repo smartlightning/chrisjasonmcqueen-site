@@ -1,19 +1,23 @@
 ---
 const year = new Date().getFullYear();
+import { links } from '../data/links';
 ---
 
 <footer class="bg-black text-white/70 py-16">
   <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-10 text-sm">
     <div>
       <p class="font-display text-white text-lg">Chris Jason McQueen</p>
-      <p class="mt-2 text-white/50">Faith, photography & film.</p>
+      <p class="mt-2 text-white/80">Faith. People. A little more joy.</p>
+      <p class="mt-3 text-white/70 leading-relaxed">Christian personal coaching, website redesigns, and photography. Based in Germany. Coaching online.</p>
     </div>
     <div>
       <p class="text-white/50 uppercase tracking-widest text-xs mb-3">Explore</p>
       <ul class="space-y-2">
+        <li><a class="hover:text-white" href="/coaching">Personal coaching</a></li>
+        <li><a class="hover:text-white" href="/websites">Website redesigns</a></li>
         <li><a class="hover:text-white" href="/about">About</a></li>
         <li><a class="hover:text-white" href="/watch">Watch</a></li>
-        <li><a class="hover:text-white" href="/weddings">Weddings</a></li>
+        <li><a class="hover:text-white" href="/weddings">Wedding photography</a></li>
         <li><a class="hover:text-white" href="/shop">Shop</a></li>
         <li><a class="hover:text-white" href="/blog">Journal</a></li>
         <li><a class="hover:text-white" href="/contact">Contact</a></li>
@@ -22,12 +26,13 @@ const year = new Date().getFullYear();
     <div>
       <p class="text-white/50 uppercase tracking-widest text-xs mb-3">Find me</p>
       <ul class="space-y-2">
+        <li><a class="hover:text-white" href={links.cal.intro}>Book free 30-minute coaching ↗</a></li>
         <li><a class="hover:text-white" href="https://youtube.com/@chrisjasonmcqueen" target="_blank" rel="noopener">YouTube</a></li>
         <li><a class="hover:text-white" href="mailto:chrisjasonmcqueen@icloud.com">Email</a></li>
       </ul>
     </div>
   </div>
-  <div class="max-w-6xl mx-auto px-6 mt-12 pt-6 border-t border-white/10 text-xs text-white/40 flex flex-wrap justify-between gap-2">
+  <div class="max-w-6xl mx-auto px-6 mt-12 pt-6 border-t border-white/10 text-xs text-white/60 flex flex-wrap justify-between gap-2">
     <span>© {year} Chris Jason McQueen. All rights reserved.</span>
     <span>Built with ❤️ in Germany</span>
   </div>

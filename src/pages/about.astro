@@ -1,101 +1,46 @@
 ---
+import { Image } from 'astro:assets';
+import portrait from '../../public/images/about.jpg';
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import BookingLink from '../components/BookingLink.astro';
 ---
 
-<Base
-  title="About — Chris Jason McQueen"
-  description="Photographer, YouTube creator, follower of Jesus. Here's the story."
->
+<Base title="About Chris Jason McQueen — Christian Coach & Scrum Master" description="Meet Chris Jason McQueen: Christian personal coach, full-time Scrum Master, website designer, and photographer based in Germany. Faith, people, and everyday joy.">
   <Nav />
-
-  <main class="bg-paper pt-24">
-    <!-- Hero -->
-    <section class="max-w-3xl mx-auto px-6 py-24 text-center">
-      <p class="text-xs uppercase tracking-[0.25em] text-muted mb-6 reveal">About</p>
-      <h1 class="h-display text-ink text-5xl md:text-7xl reveal">
-        Hi, I'm Chris.
-      </h1>
-      <p class="mt-8 text-lg md:text-xl text-ink/75 reveal leading-relaxed">
-        I'm a part-time wedding & project photographer and a YouTube creator making videos
-        about faith, identity, and what it actually looks like to follow Jesus today.
-      </p>
-    </section>
-
-    <!-- Portrait + bio -->
-    <section class="max-w-5xl mx-auto px-6 pb-24 grid md:grid-cols-5 gap-12 items-start">
-      <div class="md:col-span-2 reveal">
-        <div class="aspect-[4/5] rounded-2xl overflow-hidden bg-ink/5">
-          <div
-            class="w-full h-full will-parallax bg-cover bg-center"
-            style="background-image: url('/images/about.jpg');"
-            data-parallax="0.06"
-          ></div>
+  <main id="main" class="pt-16">
+    <section class="section-space max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 md:gap-20 items-start">
+      <div>
+        <p class="eyebrow text-muted">A bit about me</p>
+        <h1 class="h-display text-5xl md:text-7xl mt-5">Hi, I’m Chris.</h1>
+        <p class="mt-6 text-xl text-ink/80 leading-relaxed">A follower of Jesus. A full-time Scrum Master. A photographer who started with nature shots. And, honestly, someone who is still learning to enjoy the everyday.</p>
+        <div class="mt-8 space-y-5 text-lg text-ink/80 leading-relaxed">
+          <p>I love working with people. Coaching teams as a Scrum Master has given me a place to do that every day — listening, asking questions, and helping people find a way forward together. It’s work that feels meaningful to me.</p>
+          <p>But life is bigger than work. I’m learning to make time for the things that bring me back to myself: writing, music, getting outside, and being with the people I love. The simple stuff. It’s easy to forget how much it matters.</p>
+          <p>My faith is right in the middle of all of it. God keeps us safe and always provides. I don’t get everything right, but I get to begin again. That’s a beautiful thing.</p>
         </div>
       </div>
-      <div class="md:col-span-3 space-y-6 text-ink/80 leading-relaxed text-lg">
-        <p class="reveal">
-          I picked up a camera in my late teens and never put it down. What started as
-          shooting nature shots turned into weddings, brand work, and eventually
-          short films.
-        </p>
-        <p class="reveal">
-          A few years in, I am now a follower of Christ. Everything changed — not the love for
-          the craft, but the reason behind it. I started making videos on YouTube partly
-          to process my own faith, partly because I couldn't find honest Christian content
-          that didn't feel like a sales pitch.
-        </p>
-        <p class="reveal">
-          Today the channel is small but mighty. I'd rather have 100 viewers really wrestling
-          with what I'm saying than 10,000 scrolling past. Same with photography —
-          I take a small number of weddings each year so I can actually show up for each one.
-        </p>
-        <p class="reveal text-ink font-medium">
-          All glory to God.
-        </p>
-      </div>
+      <Image src={portrait} alt="Chris Jason McQueen" widths={[400, 640, 900]} sizes="(min-width: 768px) 45vw, 100vw" loading="eager" class="w-full aspect-[4/5] object-cover rounded-3xl" />
     </section>
 
-    <!-- Stats / cards -->
-    <section class="bg-black text-white py-24">
-      <div class="max-w-5xl mx-auto px-6 grid sm:grid-cols-3 gap-10 text-center">
-        <div class="reveal">
-          <div class="font-display font-semibold text-5xl">5</div>
-          <p class="mt-2 text-sm text-white/60">Star Ratings</p>
-        </div>
-        <div class="reveal">
-          <div class="font-display font-semibold text-5xl">100+</div>
-          <p class="mt-2 text-sm text-white/60">YouTube videos</p>
-        </div>
-        <div class="reveal">
-          <div class="font-display font-semibold text-5xl">1</div>
-          <p class="mt-2 text-sm text-white/60">Reason for all of it</p>
+    <section class="section-space bg-white">
+      <div class="max-w-3xl mx-auto px-6">
+        <h2 class="h-display text-4xl md:text-5xl reveal">It’s time for<br/>a new beginning.</h2>
+        <div class="mt-7 space-y-5 text-lg text-ink/80 leading-relaxed reveal">
+          <p>That’s what this space is about. Helping people take a step forward, and making things that feel honest and useful.</p>
+          <p>Through <a class="text-link" href="/coaching">personal coaching</a>, I bring what I’ve learned as a Scrum Master into conversations about your life, work, and faith. We pause, reflect, and find a next step you can actually take.</p>
+          <p>I also offer <a class="text-link" href="/websites">website redesigns</a> and <a class="text-link" href="/weddings">photography</a>. Different kinds of work, but the same joy in getting to know people and helping them tell their story.</p>
+          <p>And I’m making room for <a class="text-link" href="/blog">writing</a> and <a class="text-link" href="/watch">YouTube</a> again. I want to share the goodness of God in the middle of ordinary life. For Him, not for me.</p>
+          <p class="font-medium text-ink">All glory to God.</p>
         </div>
       </div>
     </section>
-
-    <!-- CTA -->
-    <section class="max-w-2xl mx-auto px-6 py-24 text-center">
-      <h2 class="h-display text-ink text-3xl md:text-5xl reveal">Let's connect.</h2>
-      <div class="mt-10 flex flex-wrap justify-center gap-4 reveal">
-        <a
-          href="https://youtube.com/@chrisjasonmcqueen?sub_confirmation=1"
-          target="_blank"
-          rel="noopener"
-          class="px-6 py-3 rounded-full bg-red-600 hover:bg-red-500 text-white text-sm font-medium transition"
-        >
-          Subscribe on YouTube
-        </a>
-        <a
-          href="mailto:chrisjasonmcqueen@icloud.com"
-          class="px-6 py-3 rounded-full bg-ink text-white text-sm font-medium hover:bg-ink/85 transition"
-        >
-          Email me
-        </a>
-      </div>
+    <section class="section-space max-w-3xl mx-auto px-6 text-center">
+      <h2 class="h-display text-4xl md:text-5xl reveal">Enough about me.<br/>How are you doing?</h2>
+      <p class="mt-6 text-lg text-ink/80 reveal">Let’s have an honest conversation. Your first 30-minute coaching session is on me.</p>
+      <div class="mt-8"><BookingLink /></div>
     </section>
   </main>
-
   <Footer />
 </Base>
