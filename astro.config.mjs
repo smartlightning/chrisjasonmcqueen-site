@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://chrisjasonmcqueen.com',
   integrations: [tailwind(), sitemap({
-    filter: (page) => !page.includes('/thanks'),
+    filter: (page) => !page.includes('/thanks') && !page.includes('/404'),
   })],
   build: {
     inlineStylesheets: 'auto',
