@@ -1,4 +1,4 @@
-// Centralized external links. Keep booking CTAs pointed at the same Cal.eu event.
+// Centralized external links. Keep free coaching CTAs pointed at the same calendar event.
 
 export const links = {
   // ─── YouTube ────────────────────────────────────────────────
@@ -10,8 +10,8 @@ export const links = {
 
   // ─── Cal.com booking links ──────────────────────────────────
   cal: {
-    // Free 30-minute coaching offer. Set the event duration to 30 minutes in Cal.eu too.
-    intro: 'https://cal.eu/chris-jason-mcqueen/free-intro-call',
+    // Free 30-minute coaching session.
+    intro: 'https://cal.com/chris-mcqueen-rd5jiw/free-coaching-call',
     mentorship: 'https://cal.eu/chris-jason-mcqueen/faith-mentoring', // paid 60-min ($120 via Stripe)
   },
 

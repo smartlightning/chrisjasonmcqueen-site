@@ -10,7 +10,7 @@ Built with [Astro](https://astro.build) + [Tailwind CSS](https://tailwindcss.com
 - `/coaching` explains the Christian personal coaching offer, Scrum Master approach, and free first session. Shared FAQ copy and structured data come from `src/data/coaching.ts`.
 - `/websites` covers website redesigns; `/weddings` retains the photography portfolio and pricing.
 - Every free coaching CTA uses `src/components/BookingLink.astro` and `links.cal.intro` in `src/data/links.ts`.
-- **Calendar setup:** the public offer is 30 minutes. Chris chose to retain the existing `free-intro-call` URL; its event duration must also be changed from 15 to 30 minutes in Cal.eu.
+- **Booking calendar:** the free 30-minute coaching session uses https://cal.com/chris-mcqueen-rd5jiw/free-coaching-call.
 - Copy should sound personal, honest, conversational, and faith-led: short sentences, ordinary-life details, and practical encouragement. Journal excerpts are voice references, not source material to publish verbatim.
 - `Base.astro` supplies canonical URLs, social metadata, and Person/WebSite/WebPage/breadcrumb JSON-LD. Service pages and journal posts add their own structured data. FAQs match the visible answers.
 - The sitemap includes public content and excludes the post-purchase thank-you page, which is marked `noindex`. `public/llms.txt` is a concise public content index, not a ranking guarantee.
